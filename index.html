@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | GymTiger</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gymtiger: { DEFAULT: '#bdff00', dark: '#0b0e17', card: '#121620' }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Oswald', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0b0e17; color: white; }
+        h1, h2, h3, .heading-font { font-family: 'Oswald', sans-serif; }
+        .carousel-fade { animation: fadeVisibility 0.5s; }
+        @keyframes fadeVisibility { 0% { opacity: 0; } 100% { opacity: 1; } }
+        /* Scrollbar for Cart Dropdown */
+        #cart-dropdown-items::-webkit-scrollbar { width: 6px; }
+        #cart-dropdown-items::-webkit-scrollbar-track { background: #121620; }
+        #cart-dropdown-items::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+        #cart-dropdown-items::-webkit-scrollbar-thumb:hover { background: #bdff00; }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="py-3 border-b border-gymtiger/30 bg-gymtiger-dark sticky top-0 z-50">
+        <div class="container mx-auto px-4 flex items-center justify-between">
+            <a href="index.html" class="flex items-center group">
+                 <img src="image_d0719c.jpg" alt="GymTigers Logo" class="h-16 object-contain group-hover:scale-105 transition-transform">
+            </a>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium tracking-wider">
+                <a href="index.html" class="text-gymtiger">Home</a>
+                <a href="shop.html" class="hover:text-gymtiger transition-colors">Shop</a>
+                <a href="contact.html" class="hover:text-gymtiger transition-colors">About & Contact</a>
+            </nav>
+            <div class="flex items-center gap-4 text-lg">
+                <button class="hover:text-gymtiger"><i class="ph ph-magnifying-glass"></i></button>
+                <!-- CART ICON & DROPDOWN -->
+                <div class="relative group" id="cart-container">
+                    <button class="relative hover:text-gymtiger focus:outline-none">
+                        <i class="ph ph-shopping-cart-simple text-2xl"></i>
+                        <span id="cart-count" class="absolute -top-2 -right-2 text-[10px] bg-gymtiger text-gymtiger-dark font-bold px-1.5 rounded-full">0</span>
+                    </button>
+                    <!-- Cart Dropdown -->
+                     <div id="cart-dropdown" class="absolute right-0 mt-2 w-80 bg-gymtiger-card border border-gymtiger/20 rounded-lg shadow-2xl invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-300 z-50 overflow-hidden">
+                        <div class="p-4 border-b border-white/10 font-heading uppercase tracking-wider text-sm flex justify-between items-center">
+                            <span>Your Cart</span>
+                            <span id="cart-total-items-header" class="text-gymtiger">0 items</span>
+                        </div>
+                        <div id="cart-dropdown-items" class="max-h-64 overflow-y-auto p-2 space-y-2">
+                            <!-- Items will be injected here by JS -->
+                            <p class="text-gray-500 text-sm text-center py-4">Your cart is empty.</p>
+                        </div>
+                        <div class="p-4 bg-black/20 border-t border-white/10">
+                            <div class="flex justify-between font-bold mb-4">
+                                <span>Total:</span>
+                                <span class="text-gymtiger"><span id="cart-total-price">0.00</span> лв.</span>
+                            </div>
+                            <button onclick="alert('Checkout functionality coming soon!')" class="w-full py-3 bg-gymtiger text-gymtiger-dark font-bold uppercase tracking-wider rounded hover:bg-white transition-colors">
+                                Checkout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO CAROUSEL -->
+        <section class="relative py-20 md:py-32 overflow-hidden min-h-[600px] flex items-center">
+            <div class="container mx-auto px-4 flex flex-col-reverse md:flex-row items-center">
+                <div class="md:w-1/2 z-10 mt-10 md:mt-0">
+                    <h1 class="text-6xl lg:text-8xl font-bold uppercase leading-[0.9] text-gymtiger mb-6">
+                        Reach Your<br><span class="text-white">Maximum</span><br>Capacity
+                    </h1>
+                    <div id="carousel-text" class="min-h-[100px] mb-8"></div>
+                    <a href="shop.html" class="inline-block px-10 py-3 border-2 border-gymtiger text-gymtiger font-heading uppercase tracking-widest text-lg hover:bg-gymtiger hover:text-gymtiger-dark transition-all rounded-full">
+                        Shop Now
+                    </a>
+                </div>
+                <div class="md:w-1/2 relative flex items-center justify-center">
+                     <div class="absolute inset-0 bg-gymtiger/20 blur-[100px] rounded-full"></div>
+                     <img id="carousel-image" src="" alt="Hero Product" class="relative z-10 mx-auto max-h-[450px] object-contain transform hover:scale-105 transition-all duration-500">
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED PRODUCTS -->
+        <section class="py-20 bg-gymtiger-dark/50">
+            <div class="container mx-auto px-4">
+                <h2 class="text-center text-4xl font-bold uppercase text-gymtiger mb-12">Featured Products</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                    <!-- Product 1 -->
+                    <div class="group border border-gymtiger p-6 bg-gymtiger-dark hover:bg-gymtiger-card transition-all text-center flex flex-col">
+                        <div class="bg-white/5 mb-4 rounded-lg h-64 flex items-center justify-center p-4 relative overflow-hidden">
+                            <span class="absolute top-2 left-2 bg-gymtiger text-gymtiger-dark text-xs font-bold px-2 py-1 uppercase">Best Seller</span>
+                             <img src="pre.png" class="h-full object-contain group-hover:scale-110 transition-transform">
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">ROAR Pre-Workout</h3>
+                        <p class="text-gymtiger font-bold text-xl mb-4">50.00 лв.</p>
+                        <button onclick="addToCart('ROAR Pre-Workout', 50, 'pre.png')" class="mt-auto w-full py-3 border border-gymtiger text-gymtiger uppercase font-heading tracking-wider hover:bg-gymtiger hover:text-gymtiger-dark transition-colors rounded-full">
+                            Add to Cart
+                        </button>
+                    </div>
+                     <!-- Product 2 -->
+                    <div class="group border border-gymtiger p-6 bg-gymtiger-dark hover:bg-gymtiger-card transition-all text-center flex flex-col">
+                        <div class="bg-white/5 mb-4 rounded-lg h-64 flex items-center justify-center p-4 relative overflow-hidden">
+                             <img src="protein.png" class="h-full object-contain group-hover:scale-110 transition-transform">
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Tiger Whey Isolate</h3>
+                        <p class="text-gymtiger font-bold text-xl mb-4">60.00 лв.</p>
+                        <button onclick="addToCart('Tiger Whey Isolate', 60, 'protein.png')" class="mt-auto w-full py-3 border border-gymtiger text-gymtiger uppercase font-heading tracking-wider hover:bg-gymtiger hover:text-gymtiger-dark transition-colors rounded-full">
+                            Add to Cart
+                        </button>
+                    </div>
+                     <!-- Product 3 -->
+                    <div class="group border border-gymtiger p-6 bg-gymtiger-dark hover:bg-gymtiger-card transition-all text-center flex flex-col">
+                        <div class="bg-white/5 mb-4 rounded-lg h-64 flex items-center justify-center p-4 relative overflow-hidden">
+                             <img src="vitamin.png" class="h-full object-contain group-hover:scale-110 transition-transform">
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Daily Multivitamin</h3>
+                        <p class="text-gymtiger font-bold text-xl mb-4">30.00 лв.</p>
+                        <button onclick="addToCart('Daily Multivitamin', 30, 'vitamin.png')" class="mt-auto w-full py-3 border border-gymtiger text-gymtiger uppercase font-heading tracking-wider hover:bg-gymtiger hover:text-gymtiger-dark transition-colors rounded-full">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-black py-8 text-center text-gray-500 text-sm border-t border-gymtiger/20">
+        © 2025 GymTigers. All rights reserved.
+    </footer>
+
+    <script>
+        // --- CAROUSEL LOGIC ---
+        const carouselItems = [
+            { image: "pre.png", text: "Ignite your workouts with our high-performance ROAR Pre-Workout. Engineered for explosive energy and laser focus." },
+            { image: "vitamin.png", text: "Support your overall health and immune system with our premium Daily Multivitamin. Essential nutrients for a balanced life." },
+            { image: "protein.png", text: "Maximize recovery and muscle growth with ultra-pure Tiger Whey Isolate. Fast-absorbing and delicious." }
+        ];
+        let currentSlide = 0;
+        const textEl = document.getElementById('carousel-text');
+        const imageEl = document.getElementById('carousel-image');
+        function updateCarousel() {
+            textEl.classList.remove('carousel-fade');
+            imageEl.classList.remove('carousel-fade');
+            void textEl.offsetWidth;
+            textEl.innerHTML = `<p class="text-gray-300 text-lg max-w-lg carousel-fade">${carouselItems[currentSlide].text}</p>`;
+            imageEl.src = carouselItems[currentSlide].image;
+            imageEl.classList.add('carousel-fade');
+            currentSlide = (currentSlide + 1) % carouselItems.length;
+        }
+        if(textEl && imageEl) { updateCarousel(); setInterval(updateCarousel, 5000); }
+
+        // --- GLOBAL CART LOGIC ---
+        function getCart() { return JSON.parse(localStorage.getItem('gymtiger_cart')) || []; }
+        function saveCart(cart) { localStorage.setItem('gymtiger_cart', JSON.stringify(cart)); updateCartDisplay(); }
+
+        function updateCartDisplay() {
+            const cart = getCart();
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            document.getElementById('cart-count').textContent = totalItems;
+            document.getElementById('cart-total-items-header').textContent = `${totalItems} items`;
+            document.getElementById('cart-total-price').textContent = totalPrice.toFixed(2);
+
+            const dropdownItemsEl = document.getElementById('cart-dropdown-items');
+            if (cart.length === 0) {
+                dropdownItemsEl.innerHTML = '<p class="text-gray-500 text-sm text-center py-4">Your cart is empty.</p>';
+            } else {
+                dropdownItemsEl.innerHTML = cart.map((item, index) => `
+                    <div class="flex items-center gap-3 bg-black/30 p-2 rounded">
+                        <img src="${item.image}" class="w-12 h-12 object-contain bg-white/5 rounded p-1">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-white text-sm font-bold truncate">${item.name}</h4>
+                            <p class="text-gymtiger text-xs">${item.price.toFixed(2)} лв.</p>
+                        </div>
+                        <div class="flex items-center gap-1 bg-gymtiger-card border border-white/10 rounded px-1">
+                            <button onclick="updateQuantity(${index}, -1)" class="text-gray-400 hover:text-white px-1">-</button>
+                            <span class="text-xs w-4 text-center">${item.quantity}</span>
+                            <button onclick="updateQuantity(${index}, 1)" class="text-gray-400 hover:text-white px-1">+</button>
+                        </div>
+                        <button onclick="removeFromCart(${index})" class="text-gray-500 hover:text-red-500 ml-1"><i class="ph ph-trash"></i></button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function addToCart(productName, productPrice, productImage) {
+            let cart = getCart();
+            let existingItem = cart.find(item => item.name === productName);
+            if (existingItem) { existingItem.quantity += 1; } 
+            else { cart.push({ name: productName, price: productPrice, image: productImage, quantity: 1 }); }
+            saveCart(cart);
+            // Optional: Show dropdown briefly on add
+            const dropdown = document.getElementById('cart-dropdown');
+            dropdown.classList.remove('invisible', 'opacity-0');
+            setTimeout(() => { dropdown.classList.add('invisible', 'opacity-0'); }, 2000);
+        }
+
+        function updateQuantity(index, change) {
+            let cart = getCart();
+            cart[index].quantity += change;
+            if (cart[index].quantity <= 0) { cart.splice(index, 1); }
+            saveCart(cart);
+        }
+
+        function removeFromCart(index) {
+            let cart = getCart();
+            cart.splice(index, 1);
+            saveCart(cart);
+        }
+
+        // Ensure cart works on page load and when hovering keeps it open
+        document.getElementById('cart-container').addEventListener('mouseenter', () => {
+            document.getElementById('cart-dropdown').classList.remove('invisible', 'opacity-0');
+        });
+        document.getElementById('cart-container').addEventListener('mouseleave', () => {
+             document.getElementById('cart-dropdown').classList.add('invisible', 'opacity-0');
+        });
+
+        updateCartDisplay();
+    </script>
+</body>
+</html>
